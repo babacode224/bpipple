@@ -436,19 +436,19 @@
     .mobile-menu-toggle:hover, .mobile-menu-toggle[aria-expanded="true"] { color: #3c2f00; background: var(--gold); border-color: var(--gold); }
     .mobile-menu-toggle:active { transform: scale(0.95); }
     .mobile-menu-toggle .material-symbols-outlined { font-size: 20px; }
-    .mobile-nav-panel { display: block; position: fixed; z-index: 100; inset: 0; pointer-events: none; visibility: hidden; }
+    .mobile-nav-panel { display: block; position: fixed; z-index: 100; inset: 0; pointer-events: none; visibility: hidden; isolation: isolate; }
     .mobile-nav-panel.is-open { pointer-events: auto; visibility: visible; }
     .mobile-nav-panel__scrim { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; background: rgba(0, 0, 0, 0.64); border: 0; opacity: 0; cursor: pointer; transition: opacity 220ms ease; }
-    .mobile-nav-panel__content { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; width: min(86vw, 360px); height: 100%; padding: 92px 28px 30px; background: #1b1b1b; border-left: 1px solid rgba(233, 195, 73, 0.22); box-shadow: -22px 0 56px rgba(0, 0, 0, 0.34); transform: translateX(105%); transition: transform 260ms var(--ease-out); }
+    .mobile-nav-panel__content { position: absolute; z-index: 2; top: 0; right: 0; display: flex; flex-direction: column; width: min(86vw, 360px); height: 100%; padding: 92px 28px 30px; color: var(--cream); background-color: #101010 !important; opacity: 1 !important; border-left: 1px solid rgba(233, 195, 73, 0.34); box-shadow: -22px 0 56px rgba(0, 0, 0, 0.62); transform: translateX(105%); transition: transform 260ms var(--ease-out); }
     .mobile-nav-panel.is-open .mobile-nav-panel__scrim { opacity: 1; }
     .mobile-nav-panel.is-open .mobile-nav-panel__content { transform: translateX(0); }
-    .mobile-nav-panel__heading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--outline); }
-    .mobile-nav-panel__close { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--cream); background: transparent; border: 1px solid var(--outline); border-radius: 50%; cursor: pointer; }
+    .mobile-nav-panel__heading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+    .mobile-nav-panel__close { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--cream); background: #242424; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 50%; cursor: pointer; }
     .mobile-nav-panel__close:hover { color: var(--gold); border-color: var(--gold); }
-    .mobile-nav-panel__links { display: flex; flex-direction: column; margin-top: 14px; }
-    .mobile-nav-panel__link { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 0; color: var(--cream-soft); border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-family: "Playfair Display", Georgia, serif; font-size: 24px; line-height: 1.1; transition: color 180ms ease, padding-left 180ms var(--ease-out); }
+    .mobile-nav-panel__links { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+    .mobile-nav-panel__link { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 14px; color: #f8f1e6; background: #191919; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 4px; font-family: "Playfair Display", Georgia, serif; font-size: 24px; line-height: 1.1; transition: color 180ms ease, background 180ms ease, border-color 180ms ease, padding-left 180ms var(--ease-out); }
     .mobile-nav-panel__link .material-symbols-outlined { color: var(--gold); font-size: 18px; }
-    .mobile-nav-panel__link:hover, .mobile-nav-panel__link.is-active { padding-left: 8px; color: var(--gold); }
+    .mobile-nav-panel__link:hover, .mobile-nav-panel__link.is-active { padding-left: 20px; color: var(--gold); background: #252525; border-color: rgba(233, 195, 73, 0.36); }
     .mobile-nav-panel__cta { width: 100%; margin-top: auto; }
     .section { padding-block: 64px; }
     .home-hero, .pent-hero, .dining-hero, .events-hero, .services-hero, .about-hero, .contact-hero { min-height: 530px; height: 620px; margin-top: -64px; padding-top: 64px; }

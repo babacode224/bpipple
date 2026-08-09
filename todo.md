@@ -21,3 +21,5 @@
 - [x] Replace the crowded mobile navbar with a compact menu trigger and collapsible navigation panel.
 - [x] Validate keyboard, click, route-close, and responsive navigation behavior at mobile, tablet, and desktop widths.
 - [x] Push the mobile navigation improvement to GitHub; the managed checkpoint remains blocked by the existing large hero-video files.
+- [x] Make the mobile navigation drawer fully opaque with a readable dark background and clear text contrast.
+- [x] Validate the open drawer styling over the hero video and push the contrast fix to GitHub.
