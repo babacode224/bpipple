@@ -15,3 +15,6 @@
 - [x] Fix the Home hero Book Now and Explore Rooms buttons being covered by the booking widget.
 - [x] Validate Home hero spacing and controls at mobile, tablet, and desktop widths.
 - [x] Run final type, route, and visual checks and save a responsive-fix checkpoint.
+- [ ] Inspect the target GitHub repository and inventory all current Manus-only asset references.
+- [ ] Copy all required images and videos into a self-contained Vercel-friendly public asset directory and update source paths.
+- [ ] Push the complete project to the specified GitHub repository and verify the remote tree and production build.
