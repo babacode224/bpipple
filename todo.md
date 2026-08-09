@@ -18,6 +18,6 @@
 - [x] Inspect the target GitHub repository and inventory all current Manus-only asset references.
 - [x] Copy all required images and videos into a self-contained Vercel-friendly public asset directory and update source paths.
 - [x] Push the complete project to the specified GitHub repository and verify the remote tree and production build.
-- [ ] Replace the crowded mobile navbar with a compact menu trigger and collapsible navigation panel.
-- [ ] Validate keyboard, click, route-close, and responsive navigation behavior at mobile, tablet, and desktop widths.
-- [ ] Push the mobile navigation improvement to GitHub and save a managed checkpoint if media limits allow.
+- [x] Replace the crowded mobile navbar with a compact menu trigger and collapsible navigation panel.
+- [x] Validate keyboard, click, route-close, and responsive navigation behavior at mobile, tablet, and desktop widths.
+- [x] Push the mobile navigation improvement to GitHub; the managed checkpoint remains blocked by the existing large hero-video files.
