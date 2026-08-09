@@ -107,10 +107,10 @@
   .home-hero { min-height: 660px; height: calc(92vh - 80px); margin-top: -80px; padding-top: 80px; }
   .hero__veil--home { background: linear-gradient(to top, #131313 0%, rgba(19, 19, 19, 0.72) 34%, rgba(19, 19, 19, 0.28) 72%, rgba(19, 19, 19, 0.78) 100%); }
   .hero__content--centered { gap: 24px; }
-  .home-hero .hero__content { margin-top: 34px; }
+  .home-hero .hero__content { margin-top: 34px; padding-bottom: clamp(84px, 11vh, 132px); }
   .home-hero h1 { max-width: 900px; }
   .home-hero p { max-width: 620px; }
-  .booking-widget-wrap { position: relative; z-index: 5; width: min(100% - 32px, 1040px); margin: -88px auto 0; }
+  .booking-widget-wrap { position: relative; z-index: 5; width: min(100% - 32px, 1040px); margin: -34px auto 0; }
   .booking-widget { display: grid; grid-template-columns: repeat(3, 1fr) 1.1fr; gap: 24px; align-items: end; padding: 28px 30px; background: rgba(42, 42, 42, 0.95); border-radius: 10px; box-shadow: 0 26px 50px rgba(0, 0, 0, 0.48); backdrop-filter: blur(14px); }
   .booking-field { display: flex; flex-direction: column; gap: 10px; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
   .booking-field__input { display: flex; align-items: center; gap: 9px; min-height: 36px; border-bottom: 1px solid var(--muted-2); }
@@ -406,6 +406,19 @@
     .button--small { padding-inline: 15px; }
   }
 
+  @media (min-width: 761px) and (max-width: 1024px) {
+    .site-header__inner { padding-inline: 18px; }
+    .site-nav { gap: 0; }
+    .site-nav__link { padding-inline: 6px; font-size: 9px; letter-spacing: 0.02em; }
+    .site-header__actions { gap: 10px; }
+    .site-header__actions .button--small { padding-inline: 14px; }
+    .home-hero { min-height: 620px; height: 620px; }
+    .home-hero .hero__content { padding-bottom: 116px; }
+    .booking-widget-wrap { margin-top: -24px; }
+    .booking-widget { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; padding: 22px; }
+    .booking-widget__submit { grid-column: span 2; }
+  }
+
   @media (max-width: 760px) {
     .page-main { padding-top: 64px; }
     .content-container { width: min(100% - 32px, 620px); }
@@ -422,18 +435,20 @@
     .account-button .material-symbols-outlined { font-size: 13px; }
     .section { padding-block: 64px; }
     .home-hero, .pent-hero, .dining-hero, .events-hero, .services-hero, .about-hero, .contact-hero { min-height: 530px; height: 620px; margin-top: -64px; padding-top: 64px; }
+    .home-hero { min-height: 640px; height: 640px; }
     .hero__content h1 { font-size: clamp(42px, 11vw, 58px); }
     .hero__content p { font-size: 13px; line-height: 1.6; }
     .hero__actions { flex-direction: row; gap: 10px; margin-top: 18px; }
     .button { min-height: 40px; padding: 12px 16px; font-size: 8px; letter-spacing: 0.12em; }
-    .home-hero .hero__content { margin-top: 14px; }
-    .booking-widget-wrap { width: calc(100% - 32px); margin-top: -62px; }
-    .booking-widget { grid-template-columns: repeat(3, 1fr) 1.15fr; gap: 9px; padding: 16px 12px; }
+    .home-hero .hero__content { margin-top: 14px; padding-bottom: 96px; }
+    .booking-widget-wrap { width: calc(100% - 32px); margin-top: -12px; }
+    .booking-widget { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; padding: 18px 14px; }
+    .booking-field:nth-child(3), .booking-widget__submit { grid-column: span 2; }
     .booking-field { gap: 5px; font-size: 6px; letter-spacing: 0.08em; }
     .booking-field__input { gap: 3px; min-height: 22px; }
     .booking-field .material-symbols-outlined { font-size: 11px; }
     .booking-field input, .booking-field select { padding-bottom: 4px; font-size: 8px; }
-    .booking-widget__submit { min-height: 30px; padding-inline: 4px; font-size: 6px; letter-spacing: 0.05em; }
+    .booking-widget__submit { min-height: 36px; padding-inline: 4px; font-size: 7px; letter-spacing: 0.06em; }
     .ornamental-divider { padding-block: 20px; }
     .ornamental-divider span { width: 64px; }
     .ornamental-divider b { width: 5px; height: 5px; margin-inline: 8px; }
@@ -495,6 +510,12 @@
     .site-footer__main { grid-template-columns: 1fr; gap: 38px; padding-block: 52px; }
     .site-footer__brand p { font-size: 12px; }
     .footer-contact-item { font-size: 11px; }
+  }
+
+  @media (max-width: 420px) {
+    .home-hero .hero__actions { width: 100%; }
+    .home-hero .hero__actions > * { flex: 1 1 0; min-width: 0; }
+    .home-hero .hero__actions .button { width: 100%; padding-inline: 8px; }
   }
 
   @media (prefers-reduced-motion: reduce) {

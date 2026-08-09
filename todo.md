@@ -12,3 +12,6 @@
 - [x] Add the wedding and restaurant videos to their matching hero sections.
 - [x] Remove previous still-image posters from all video heroes while preserving a dark fallback and reduced-motion behavior.
 - [x] Validate initial hero loading, video URLs, responsive rendering, and final checkpoint delivery.
+- [x] Fix the Home hero Book Now and Explore Rooms buttons being covered by the booking widget.
+- [x] Validate Home hero spacing and controls at mobile, tablet, and desktop widths.
+- [x] Run final type, route, and visual checks and save a responsive-fix checkpoint.
