@@ -12,7 +12,38 @@ import {
 } from "@/components/SiteChrome";
 
 function HeroImage({ src, className = "", alt = "" }: { src: string; className?: string; alt?: string }) {
+  if (src === assets.homeHero) {
+    return <HeroVideo src={assets.homeHeroVideo} poster={src} alt={alt} />;
+  }
+  if (src === assets.contactHero) {
+    return <HeroVideo src={assets.contactHeroVideo} poster={src} alt={alt} />;
+  }
   return <img src={src} alt={alt} className={`hero-image ${className}`} />;
+}
+
+function HeroVideo({ src, poster, alt = "" }: { src: string; poster: string; alt?: string }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div className="hero-media" aria-label={alt || undefined}>
+      <img src={poster} alt="" className={`hero-image hero-video-poster ${failed ? "hero-video-poster--visible" : ""}`} />
+      {!failed && (
+        <video
+          className="hero-image hero-video"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          poster={poster}
+          onError={() => setFailed(true)}
+          aria-hidden="true"
+        >
+          <source src={src} type="video/mp4" />
+        </video>
+      )}
+    </div>
+  );
 }
 
 function GoldButton({ href, children, className = "" }: { href?: string; children: React.ReactNode; className?: string }) {
@@ -216,7 +247,9 @@ function RoomCard({ room }: { room: (typeof roomCards)[number] }) {
 export function RoomsPage() {
   return (
     <SitePage active="rooms">
-      <section className="rooms-intro section">
+      <section className="rooms-intro hero section">
+        <HeroVideo src={assets.roomsHeroVideo} poster={assets.roomsFeatured} alt="B. Pipples Suites room interior" />
+        <div className="hero__veil hero__veil--rooms" />
         <div className="content-container section-heading section-heading--centered">
           <SectionKicker centered>The Breath of Luxury</SectionKicker>
           <h1>Curated Sanctuaries</h1>

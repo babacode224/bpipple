@@ -1,4 +1,4 @@
-/* Stitch reference fidelity: this module centralizes the exact image assets extracted from the supplied archive. */
+/* Stitch reference fidelity: this module centralizes the exact image and supplied hero-video assets used by the recreation. */
 
 const storage = (name: string) => `/manus-storage/${name}`;
 
@@ -35,5 +35,7 @@ export const assets = {
   contactMap: storage("asset-29_330e55cb"),
   pentBathroom: storage("asset-30_69646e8e"),
   diningLocal: storage("asset-31_812d055c"),
+  homeHeroVideo: storage("Hero1_1432017b.mp4"),
+  contactHeroVideo: storage("Herocontact_0d57e4e6.mp4"),
+  roomsHeroVideo: storage("Heroroom_c7d908fc.mp4"),
 } as const;
-
