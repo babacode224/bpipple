@@ -8,3 +8,7 @@
 - [x] Inspect and upload Hero1.mp4, Herocontact.mp4, and Heroroom.mp4 to managed web storage.
 - [x] Integrate each supplied video into its matching hero section with a poster/fallback image and reduced-motion-safe behavior.
 - [x] Validate video URL loading, hero rendering, responsive cropping, and final checkpoint delivery.
+- [x] Inspect and upload Wedding.mp4 and RestaurantandBar.mp4 to managed web storage.
+- [x] Add the wedding and restaurant videos to their matching hero sections.
+- [x] Remove previous still-image posters from all video heroes while preserving a dark fallback and reduced-motion behavior.
+- [x] Validate initial hero loading, video URLs, responsive rendering, and final checkpoint delivery.

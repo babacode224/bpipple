@@ -35,7 +35,9 @@ export const assets = {
   contactMap: storage("asset-29_330e55cb"),
   pentBathroom: storage("asset-30_69646e8e"),
   diningLocal: storage("asset-31_812d055c"),
-  homeHeroVideo: storage("Hero1_1432017b.mp4"),
-  contactHeroVideo: storage("Herocontact_0d57e4e6.mp4"),
-  roomsHeroVideo: storage("Heroroom_c7d908fc.mp4"),
+  homeHeroVideo: storage("Hero1_700ad0ee.mp4"),
+  contactHeroVideo: storage("Herocontact_d227e173.mp4"),
+  roomsHeroVideo: storage("Heroroom_356f9be3.mp4"),
+  diningHeroVideo: storage("RestaurantandBar_eef5c21a.mp4"),
+  weddingsHeroVideo: storage("Wedding_34caef18.mp4"),
 } as const;

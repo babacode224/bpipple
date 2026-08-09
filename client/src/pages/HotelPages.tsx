@@ -13,20 +13,20 @@ import {
 
 function HeroImage({ src, className = "", alt = "" }: { src: string; className?: string; alt?: string }) {
   if (src === assets.homeHero) {
-    return <HeroVideo src={assets.homeHeroVideo} poster={src} alt={alt} />;
+    return <HeroVideo src={assets.homeHeroVideo} alt={alt} />;
   }
   if (src === assets.contactHero) {
-    return <HeroVideo src={assets.contactHeroVideo} poster={src} alt={alt} />;
+    return <HeroVideo src={assets.contactHeroVideo} alt={alt} />;
   }
   return <img src={src} alt={alt} className={`hero-image ${className}`} />;
 }
 
-function HeroVideo({ src, poster, alt = "" }: { src: string; poster: string; alt?: string }) {
+function HeroVideo({ src, alt = "" }: { src: string; alt?: string }) {
   const [failed, setFailed] = useState(false);
 
   return (
     <div className="hero-media" aria-label={alt || undefined}>
-      <img src={poster} alt="" className={`hero-image hero-video-poster ${failed ? "hero-video-poster--visible" : ""}`} />
+      <div className="hero-video-surface" aria-hidden="true" />
       {!failed && (
         <video
           className="hero-image hero-video"
@@ -34,14 +34,14 @@ function HeroVideo({ src, poster, alt = "" }: { src: string; poster: string; alt
           loop
           muted
           playsInline
-          preload="metadata"
-          poster={poster}
+          preload="auto"
           onError={() => setFailed(true)}
           aria-hidden="true"
         >
           <source src={src} type="video/mp4" />
         </video>
       )}
+      {failed && <div className="hero-video-fallback" role="img" aria-label={`${alt} video unavailable`} />}
     </div>
   );
 }
@@ -248,7 +248,7 @@ export function RoomsPage() {
   return (
     <SitePage active="rooms">
       <section className="rooms-intro hero section">
-        <HeroVideo src={assets.roomsHeroVideo} poster={assets.roomsFeatured} alt="B. Pipples Suites room interior" />
+        <HeroVideo src={assets.roomsHeroVideo} alt="B. Pipples Suites room interior" />
         <div className="hero__veil hero__veil--rooms" />
         <div className="content-container section-heading section-heading--centered">
           <SectionKicker centered>The Breath of Luxury</SectionKicker>
@@ -327,7 +327,7 @@ export function DiningPage() {
   return (
     <SitePage active="dining">
       <section className="dining-hero hero">
-        <HeroImage src={assets.diningHero} alt="Terrace dining at sunset" />
+        <HeroVideo src={assets.diningHeroVideo} alt="Terrace dining at sunset" />
         <div className="hero__veil hero__veil--dining" />
         <div className="content-container dining-hero__inner">
           <div><div className="rule-label"><span /><SectionKicker>Culinary Excellence</SectionKicker></div><h1>Restaurant &amp; Bar</h1><p>A symphony of Continental refinement and authentic African heritage, curated for the discerning palate.</p></div>
@@ -362,7 +362,7 @@ function MenuCard({ image, title, description, items, elevated = false }: { imag
 export function EventsPage() {
   return (
     <SitePage active="events">
-      <section className="events-hero hero"><HeroImage src={assets.weddingsHero} alt="Elegant wedding reception setting" /><div className="hero__veil hero__veil--events" /><div className="hero__content hero__content--centered content-container"><SectionKicker centered>Weddings &amp; Events</SectionKicker><h1>Plan Your Celebration</h1><div className="hero__rule" /></div></section>
+      <section className="events-hero hero"><HeroVideo src={assets.weddingsHeroVideo} alt="Elegant wedding reception setting" /><div className="hero__veil hero__veil--events" /><div className="hero__content hero__content--centered content-container"><SectionKicker centered>Weddings &amp; Events</SectionKicker><h1>Plan Your Celebration</h1><div className="hero__rule" /></div></section>
       <section className="section events-proposition"><div className="content-container events-proposition__grid"><div className="events-proposition__copy"><h2>Bespoke Moments, Tailored for You.</h2><p>From intimate ceremonies to grand receptions, our versatile spaces are designed to host life’s most significant milestones. We believe every event should be as unique as the stories they celebrate, crafted with quiet luxury and meticulous attention to detail.</p><div className="rule-label"><span /><SectionKicker>Curated Experiences</SectionKicker></div></div><div className="events-proposition__media"><img src={assets.weddingsTable} alt="Beautifully set dining table at a luxury event" /></div></div></section>
       <section className="events-note"><div className="events-note__glow" /><div className="content-container"><MaterialIcon name="auto_awesome" /><p>“We are currently curating our specific wedding packages. Please contact us for a personalized quote tailored to your exact vision.”</p></div></section>
       <section className="section proposal-section"><div className="content-container proposal-section__intro section-heading section-heading--centered"><h2>Request a Proposal</h2><p>Share the preliminary details of your event, and our dedicated team will be in touch.</p></div><form className="proposal-form"><div className="form-grid form-grid--two"><Field label="First Name" placeholder="Jane" /><Field label="Last Name" placeholder="Doe" /><Field label="Email Address" placeholder="jane@example.com" type="email" /><Field label="Phone Number" placeholder="+1 (555) 000-0000" type="tel" /></div><div className="form-rule" /><div className="form-grid form-grid--three"><Field label="Event Type" select options={["Select Type", "Wedding Reception", "Corporate Event", "Private Party", "Other Milestone"]} /><Field label="Estimated Date" type="date" /><Field label="Guest Count" placeholder="e.g. 150" type="number" /></div><Field label="Additional Details" placeholder="Tell us briefly about your vision..." textarea /><div className="form-submit-row"><button className="button button--gold button--pill" type="button">Submit Enquiry <MaterialIcon name="arrow_forward" /></button></div></form></section>
