@@ -2,6 +2,7 @@
 
 import { Link } from "wouter";
 import { assets } from "@/lib/assets";
+import { useEffect, useState } from "react";
 
 export const navItems = [
   { label: "Home", href: "/", key: "home" },
@@ -21,6 +22,27 @@ export function MaterialIcon({ name, className = "" }: { name: string; className
 }
 
 export function SiteHeader({ active }: { active?: string }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header className="site-header">
       <div className="site-header__inner">
@@ -53,8 +75,53 @@ export function SiteHeader({ active }: { active?: string }) {
           <button type="button" className="account-button" aria-label="Account">
             <MaterialIcon name="person" />
           </button>
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation-panel"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <MaterialIcon name={menuOpen ? "close" : "menu"} />
+          </button>
         </div>
       </div>
+
+      <aside
+        id="mobile-navigation-panel"
+        className={`mobile-nav-panel ${menuOpen ? "is-open" : ""}`}
+        aria-hidden={!menuOpen}
+        aria-label="Mobile navigation"
+      >
+        <button type="button" className="mobile-nav-panel__scrim" aria-label="Close navigation menu" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1} />
+        <div className="mobile-nav-panel__content">
+          <div className="mobile-nav-panel__heading">
+            <span className="eyebrow eyebrow--gold">B. Pipples Suites</span>
+            <button type="button" className="mobile-nav-panel__close" aria-label="Close navigation menu" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
+              <MaterialIcon name="close" />
+            </button>
+          </div>
+          <nav className="mobile-nav-panel__links" aria-label="Mobile primary navigation">
+            {navItems.map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                className={`mobile-nav-panel__link ${active === item.key ? "is-active" : ""}`}
+                aria-current={active === item.key ? "page" : undefined}
+                onClick={closeMenu}
+                tabIndex={menuOpen ? 0 : -1}
+              >
+                <span>{item.label}</span>
+                <MaterialIcon name="arrow_forward" />
+              </Link>
+            ))}
+          </nav>
+          <Link href="/contact" className="button button--gold mobile-nav-panel__cta" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
+            Book Now
+          </Link>
+        </div>
+      </aside>
     </header>
   );
 }
@@ -132,4 +199,3 @@ export function ArrowLink({ href, children }: { href: string; children: React.Re
     </Link>
   );
 }
-
